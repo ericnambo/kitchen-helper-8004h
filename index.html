@@ -3,1812 +3,310 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Insulin Helper" />
-  <meta name="theme-color" content="#0f766e" />
-  <title>Mom's Insulin Helper</title>
+  <title>Insulin Helper</title>
   <style>
-    /* =====================================================================
-       RESET & DESIGN TOKENS
-       High-contrast, calm slate/teal/white palette.
-       Minimum touch target: 56px height. Zero external dependencies.
-       ===================================================================== */
     :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --border: #cbd5e1;
-      --teal: #0f766e;
-      --teal-dark: #115e59;
-      --teal-light: #ccfbf1;
-      --teal-soft: #f0fdfa;
-      --blue-tag: #e0f2fe;
-      --blue-text: #0369a1;
-      --orange-tag: #ffedd5;
-      --orange-text: #9a3412;
-      --amber-bg: #fef3c7;
-      --amber-border: #d97706;
-      --amber-text: #78350f;
-      --red-bg: #fee2e2;
-      --red-border: #dc2626;
-      --red-text: #7f1d1d;
-      --green-bg: #dcfce7;
-      --green-text: #14532d;
-      --shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-      --radius: 16px;
-      --radius-sm: 12px;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 18px;
-      line-height: 1.4;
-      padding-bottom: 96px;
-    }
-
-    /* Top App Header */
-    .app-header {
-      background: var(--teal);
-      color: #ffffff;
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: var(--shadow);
-    }
-
-    .app-title {
-      font-size: 21px;
-      font-weight: 800;
-      margin: 0;
-      letter-spacing: -0.01em;
-    }
-
-    .app-subtitle {
-      font-size: 13px;
-      opacity: 0.92;
-      margin: 2px 0 0 0;
-    }
-
-    .header-call-btn {
-      background: rgba(255, 255, 255, 0.18);
-      color: #fff;
-      border: 2px solid rgba(255, 255, 255, 0.7);
-      border-radius: 12px;
-      padding: 8px 14px;
-      font-size: 15px;
-      font-weight: 700;
-      text-decoration: none;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-
-    /* Cards */
-    .card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .section-heading {
-      font-size: 19px;
-      font-weight: 800;
-      margin: 0 0 10px 0;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    /* Buttons (Minimum 56px height) */
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); max-width: 520px; margin-inline: auto; }
+    h1 { font-size: 1.5rem; margin: 4px 0 14px; text-align: center; }
+    h2 { font-size: 1.15rem; margin: 0 0 10px; color: var(--accent); }
+    .card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
     .btn {
-      min-height: 56px;
-      border-radius: var(--radius-sm);
-      border: 2px solid transparent;
-      font-size: 18px;
-      font-weight: 700;
-      padding: 12px 16px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      display: block; width: 100%; padding: 16px; border: none; border-radius: 12px;
+      font-size: 1.1rem; font-weight: 700; cursor: pointer; margin-top: 10px; text-align: center;
       text-decoration: none;
-      transition: transform 0.08s ease, background-color 0.12s ease;
-      width: 100%;
     }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--teal);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--teal-dark);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--teal-dark);
-      border-color: var(--teal);
-    }
-
-    .btn-neutral {
-      background: var(--surface-alt);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-danger {
-      background: #dc2626;
-      color: #ffffff;
-    }
-
-    .btn-amber {
-      background: #d97706;
-      color: #ffffff;
-    }
-
-    .btn-success {
-      background: #15803d;
-      color: #ffffff;
-    }
-
-    .btn-sm {
-      min-height: 48px;
-      font-size: 16px;
-      padding: 8px 12px;
-      width: auto;
-    }
-
-    /* Alerts & Banners */
-    .banner {
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      border: 2px solid;
-      font-weight: 600;
-    }
-
-    .banner-amber {
-      background: var(--amber-bg);
-      border-color: var(--amber-border);
-      color: var(--amber-text);
-    }
-
-    .banner-red {
-      background: var(--red-bg);
-      border-color: var(--red-border);
-      color: var(--red-text);
-    }
-
-    .banner-teal {
-      background: var(--teal-soft);
-      border-color: var(--teal);
-      color: var(--teal-dark);
-    }
-
-    .banner-title {
-      font-size: 20px;
-      font-weight: 900;
-      margin: 0 0 6px 0;
-    }
-
-    /* Quick Action Row */
-    .quick-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    /* Voice / Search Bar */
-    .search-box {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .input-lg {
-      width: 100%;
-      min-height: 56px;
-      border: 2px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--text);
-      background: #fff;
-    }
-
-    .input-lg:focus {
-      outline: none;
-      border-color: var(--teal);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.2);
-    }
-
-    .bg-input {
-      font-size: 38px;
-      font-weight: 900;
-      text-align: center;
-      min-height: 76px;
-      letter-spacing: 1px;
-    }
-
-    /* Category Filter Tabs */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .tab-btn {
-      min-height: 50px;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      background: #fff;
-      color: var(--text-muted);
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 6px;
-    }
-
-    .tab-btn.active {
-      background: var(--teal);
-      color: #fff;
-      border-color: var(--teal);
-    }
-
-    /* Meal Catalog Grid */
-    .meal-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .meal-tile {
-      width: 100%;
-      text-align: left;
-      background: #fff;
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      min-height: 72px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
-    }
-
-    .meal-tile:active {
-      border-color: var(--teal);
-      background: var(--teal-soft);
-    }
-
-    .meal-emoji {
-      font-size: 32px;
-      flex-shrink: 0;
-      width: 44px;
-      text-align: center;
-    }
-
-    .meal-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .meal-name {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text);
-      margin: 0 0 4px 0;
-      line-height: 1.25;
-    }
-
-    .meal-tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .tag-home {
-      background: var(--blue-tag);
-      color: var(--blue-text);
-    }
-
-    .tag-fast {
-      background: var(--orange-tag);
-      color: var(--orange-text);
-    }
-
-    .meal-carbs-badge {
-      background: var(--teal-light);
-      color: var(--teal-dark);
-      font-size: 20px;
-      font-weight: 900;
-      padding: 8px 12px;
-      border-radius: 12px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* Variant Selector Buttons */
-    .variant-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .variant-btn {
-      flex: 1;
-      min-width: 110px;
-      min-height: 52px;
-      border: 2px solid var(--border);
-      background: #fff;
-      border-radius: 12px;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-      padding: 8px 10px;
-      cursor: pointer;
-    }
-
-    .variant-btn.active {
-      background: var(--teal);
-      border-color: var(--teal);
-      color: #fff;
-    }
-
-    /* Itemized Carb Breakdown Rows */
-    .item-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 0;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .item-row:last-child {
-      border-bottom: none;
-    }
-
-    .item-label {
-      flex: 1;
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .item-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .step-btn {
-      min-width: 48px;
-      min-height: 48px;
-      border-radius: 10px;
-      border: 2px solid var(--border);
-      background: var(--surface-alt);
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--text);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .item-grams {
-      min-width: 56px;
-      text-align: center;
-      font-size: 19px;
-      font-weight: 900;
-      color: var(--teal-dark);
-    }
-
-    .total-carbs-bar {
-      background: var(--teal-soft);
-      border: 2px solid var(--teal);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 10px;
-    }
-
-    /* Trend Arrows */
-    .trend-row {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .trend-btn {
-      min-height: 52px;
-      border: 2px solid var(--border);
-      background: #fff;
-      border-radius: 10px;
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .trend-btn.active {
-      background: var(--teal);
-      color: #fff;
-      border-color: var(--teal);
-    }
-
-    /* Photo Preview */
-    .photo-preview {
-      width: 100%;
-      max-height: 220px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      margin-top: 10px;
-    }
-
-    /* Result Giant Dose Box */
-    .dose-hero {
-      background: var(--teal);
-      color: #fff;
-      border-radius: 20px;
-      padding: 24px 16px;
-      text-align: center;
-      margin-bottom: 14px;
-      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.25);
-    }
-
-    .dose-hero.stop {
-      background: #dc2626;
-      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.3);
-    }
-
-    .dose-hero-label {
-      font-size: 19px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      opacity: 0.95;
-    }
-
-    .dose-hero-number {
-      font-size: 72px;
-      font-weight: 900;
-      line-height: 1.05;
-      margin: 8px 0;
-    }
-
-    .dose-hero-unit {
-      font-size: 26px;
-      font-weight: 800;
-    }
-
-    .math-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding: 10px 0;
-      border-bottom: 1px solid #e2e8f0;
-      font-size: 17px;
-      gap: 12px;
-    }
-
-    .math-line:last-child {
-      border-bottom: none;
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--teal-dark);
-      padding-top: 12px;
-    }
-
-    /* Sliding Scale Table */
-    .scale-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 16px;
-    }
-
-    .scale-table th,
-    .scale-table td {
-      border: 1px solid var(--border);
-      padding: 9px 10px;
-      text-align: left;
-    }
-
-    .scale-table th {
-      background: var(--surface-alt);
-      font-weight: 800;
-    }
-
-    .scale-table tr.warn-row td {
-      background: var(--amber-bg);
-      color: var(--amber-text);
-      font-weight: 700;
-    }
-
-    .scale-table tr.danger-row td {
-      background: var(--red-bg);
-      color: var(--red-text);
-      font-weight: 700;
-    }
-
-    /* Log Entry Card */
-    .log-item {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      background: var(--surface-alt);
-    }
-
-    .log-top {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 800;
-      font-size: 17px;
-      margin-bottom: 4px;
-    }
-
-    .log-meta {
-      font-size: 15px;
-      color: var(--text-muted);
-    }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fff;
-      border-top: 2px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      z-index: 60;
-      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
-    }
-
-    .nav-btn {
-      min-height: 68px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 14px;
-      font-weight: 800;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      cursor: pointer;
-    }
-
-    .nav-btn.active {
-      color: var(--teal);
-      background: var(--teal-soft);
-    }
-
-    .nav-icon {
-      font-size: 22px;
-    }
-
-    /* Toast Message */
-    .toast {
-      position: fixed;
-      bottom: 82px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #fff;
-      padding: 12px 20px;
-      border-radius: 999px;
-      font-size: 16px;
-      font-weight: 700;
-      z-index: 100;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-      display: none;
-      white-space: nowrap;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .small-note {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    .label-lg {
-      display: block;
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-ok { background: var(--ok); color: #052e16; }
+    .btn-warn { background: var(--warn); color: #451a03; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-meal {
+      background: #334155; color: var(--text); text-align: left;
+      padding: 14px; border-radius: 12px; border: 2px solid transparent;
+      width: 100%; font-size: 1rem; font-weight: 600; margin-bottom: 8px; cursor: pointer;
+    }
+    .btn-meal small { display: block; color: var(--muted); font-weight: 400; margin-top: 2px; }
+    input[type="text"], input[type="number"], textarea {
+      width: 100%; padding: 14px; border-radius: 10px; border: 2px solid #475569;
+      background: #0f172a; color: var(--text); font-size: 1.15rem; margin-top: 6px;
+    }
+    .big-num { font-size: 3.4rem; font-weight: 800; text-align: center; color: var(--ok); margin: 8px 0; }
+    .row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #334155; font-size: 1rem; }
+    .row:last-child { border-bottom: none; }
+    .alert { padding: 12px; border-radius: 10px; margin-bottom: 12px; font-weight: 700; }
+    .alert-danger { background: rgba(239,68,68,0.2); border: 2px solid var(--danger); color: #fecaca; }
+    .alert-warn { background: rgba(245,158,11,0.2); border: 2px solid var(--warn); color: #fde68a; }
+    .hidden { display: none; }
+    .status-msg { margin-top: 10px; font-size: 0.95rem; color: var(--muted); text-align: center; }
   </style>
 </head>
 <body>
+  <h1>Mealtime Insulin Helper</h1>
 
-  <!-- Top Header -->
-  <header class="app-header">
-    <div>
-      <h1 class="app-title">Mom's Insulin Helper</h1>
-      <p class="app-subtitle">5:1 Ratio &bull; Medium Dose Scale (Novolog)</p>
+  <div id="cooldownBanner" class="alert alert-warn hidden"></div>
+
+  <!-- STEP 1: CHOOSE OR DESCRIBE MEAL -->
+  <div id="stepMeal" class="card">
+    <h2>1. What are you eating?</h2>
+
+    <!-- Unrecorded / New Meal (AI Estimate) -->
+    <div style="margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid #334155;">
+      <label style="font-weight: 600;">New meal (not on the list below):</label>
+      <textarea id="aiMealText" rows="2" placeholder="Tap mic on keyboard & describe meal..."></textarea>
+      <input type="file" id="aiPhoto" accept="image/*" capture="environment" style="margin-top:8px; color:var(--muted);" />
+      <button class="btn btn-primary" id="btnAiEstimate" onclick="runAiEstimate()">Ask AI for Carb Estimate</button>
+      <div id="aiStatus" class="status-msg"></div>
     </div>
-    <a class="header-call-btn" href="tel:8325232105">📞 Call Eric</a>
-  </header>
 
-  <main class="container">
-    <!-- Cooldown Banner (shown when a dose was logged in the last 3 hours) -->
-    <div id="cooldownBanner" class="banner banner-amber hidden">
-      <div class="banner-title">⚠️ Recent Dose Logged</div>
-      <div id="cooldownText"></div>
-    </div>
+    <!-- Known Offline Meals -->
+    <div style="font-weight: 600; margin-bottom: 8px;">Or tap a regular meal:</div>
+    <div id="mealList"></div>
+    <button class="btn btn-warn" onclick="openManualCarbs()">Just Enter Carbs Manually</button>
+  </div>
 
-    <!-- ===============================================================
-         VIEW 1: HOME SCREEN
-         =============================================================== -->
-    <section id="viewHome">
-      <!-- Two Big Quick Actions -->
-      <div class="quick-grid">
-        <button class="btn btn-primary" id="btnManualCarbs" type="button">
-          🔢 Just Enter Carbs
-        </button>
-        <button class="btn btn-secondary" id="btnFocusVoice" type="button">
-          🎤 Say / Find Meal
-        </button>
-      </div>
+  <!-- STEP 2: REVIEW CARBS & ENTER BG -->
+  <div id="stepCalc" class="card hidden">
+    <h2 id="selectedMealTitle">Meal</h2>
+    <div id="itemBreakdown"></div>
 
-      <!-- Push-to-Talk & Fuzzy Search Box -->
-      <div class="card">
-        <label class="label-lg" for="mealSearchInput">Find a Meal (Tap mic or type a word)</label>
-        <div class="search-box">
-          <input
-            type="text"
-            id="mealSearchInput"
-            class="input-lg"
-            placeholder="e.g. tacos, pizza, mcrib, salad"
-            autocomplete="off"
-          />
-          <button
-            type="button"
-            id="btnMic"
-            class="btn btn-primary btn-sm"
-            style="min-width: 64px;"
-            aria-label="Speak meal name"
-          >
-            🎤
-          </button>
-        </div>
-        <div id="micStatus" class="small-note">Works offline by typing. Tap 🎤 to speak short words like "tacos" or "nuggets".</div>
-      </div>
+    <label style="display:block; margin-top:12px; font-weight:700;">Total Carbs (g)</label>
+    <input type="number" id="inputCarbs" inputmode="numeric" />
 
-      <!-- Category Tabs -->
-      <div class="tabs">
-        <button class="tab-btn active" data-cat="all" type="button">All Meals</button>
-        <button class="tab-btn" data-cat="home" type="button">🏠 Home-Cooked</button>
-        <button class="tab-btn" data-cat="fast" type="button">🍔 Fast Food</button>
-      </div>
+    <label style="display:block; margin-top:12px; font-weight:700;">Current Dexcom BG (mg/dL)</label>
+    <input type="number" id="inputBg" inputmode="numeric" placeholder="e.g. 145" />
 
-      <!-- Meal Grid -->
-      <div id="mealGrid" class="meal-grid"></div>
-    </section>
+    <button class="btn btn-primary" onclick="calculateDose()">Calculate Dose</button>
+    <button class="btn" style="background:#334155; color:#fff;" onclick="goHome()">← Back to Meals</button>
+  </div>
 
-    <!-- ===============================================================
-         VIEW 2: MEAL & BG CARD (STEP 2)
-         =============================================================== -->
-    <section id="viewMeal" class="hidden">
-      <button type="button" class="btn btn-neutral btn-sm" id="btnBackToHome" style="margin-bottom: 12px;">
-        ← Back to Meals
-      </button>
+  <!-- STEP 3: RESULT & CONFIRM -->
+  <div id="stepResult" class="card hidden">
+    <h2>Dial Your Pen To:</h2>
+    <div id="safetyAlert"></div>
+    <div id="doseDisplay" class="big-num">--</div>
+    <div id="doseDetails"></div>
 
-      <div class="card">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
-          <h2 id="selectedMealName" class="section-heading" style="margin:0; font-size:22px;">Meal Name</h2>
-          <span id="selectedMealTag" class="meal-tag tag-home">Home-Cooked</span>
-        </div>
+    <button class="btn btn-ok" id="btnConfirmDose" onclick="confirmDose()">I Dialed & Took It</button>
+    <button class="btn btn-danger" onclick="pauseAndHelp()">Pause & Alert Eric</button>
+    <button class="btn" style="background:#334155; color:#fff;" onclick="goHome()">← Start Over</button>
+    <div id="logStatus" class="status-msg"></div>
+  </div>
 
-        <!-- Quick Variant / Portion Buttons -->
-        <div id="variantContainer" class="variant-row hidden"></div>
+<script>
+  // PASTE YOUR GOOGLE APPS SCRIPT /exec URL BELOW
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8pmQBttgEG_jR02pSTUkrOnqVUI-gAz5inWbkTlFLXiW83FPnCn6v6vVhPWFxCn3s/exec";
+  const ERIC_PHONE = "832-523-2105";
 
-        <!-- Itemized Carb Breakdown -->
-        <div id="itemsContainer"></div>
+  const KNOWN_MEALS = [
+    { name: "3 Homemade Breakfast Tacos", total: 56, items: [{ name: "Potato, egg, cheese & chorizo on 3 corn tortillas (50–63g)", carbs: 56 }] },
+    { name: "Chick-fil-A Spicy SW Salad + Small Fries", total: 62, items: [{ name: "Spicy Southwest Salad + small waffle fries", carbs: 62 }] },
+    { name: "McDonald's McRib + Medium Fries", total: 89, items: [{ name: "McRib + medium fries", carbs: 89 }] },
+    { name: "10 Chicken Nuggets + Half Basket Fries", total: 68, items: [{ name: "10 chicken nuggets + half basket fries", carbs: 68 }] },
+    { name: "Pot Roast, Baby Potatoes & Green Beans", total: 47, items: [{ name: "Pot roast, baby potatoes & green beans", carbs: 47 }] },
+    { name: "Burger King Sausage Biscuit", total: 28, items: [{ name: "Sausage biscuit", carbs: 28 }] },
+    { name: "Domino's Spinach & Feta Pizza (2 slices)", total: 46, items: [{ name: "2 slices medium chicken spinach & feta", carbs: 46 }] },
+    { name: "Domino's Spinach & Feta Pizza (3 slices)", total: 69, items: [{ name: "3 slices medium chicken spinach & feta", carbs: 69 }] },
+    { name: "Frozen Pizza (2 slices Pepperoni)", total: 40, items: [{ name: "2 slices pepperoni frozen pizza", carbs: 40 }] },
+    { name: "Frozen Pizza (2 slices Supreme)", total: 44, items: [{ name: "2 slices supreme frozen pizza", carbs: 44 }] },
+    { name: "Whataburger SEC Taquito + Hash Browns", total: 49, items: [{ name: "Sausage, egg & cheese taquito + hash browns", carbs: 49 }] },
+    { name: "McDonald's Sausage Biscuit + Hash Browns", total: 55, items: [{ name: "Sausage biscuit + hash browns", carbs: 55 }] }
+  ];
 
-        <!-- Total Carbs Bar -->
-        <div class="total-carbs-bar">
-          <span style="font-size:18px; font-weight:800; color:var(--teal-dark);">Total Meal Carbs</span>
-          <span id="totalCarbsDisplay" style="font-size:30px; font-weight:900; color:var(--teal-dark);">0 g</span>
-        </div>
+  // Medium Dose Regimen Sliding Scale
+  function getCorrectionUnits(bg) {
+    if (bg < 70) return { units: 0, stop: "LOW", msg: "BG under 70! Follow hypoglycemia steps. Do NOT take meal insulin." };
+    if (bg <= 120) return { units: 0, stop: null, msg: "" };
+    if (bg <= 150) return { units: 4, stop: null, msg: "" };
+    if (bg <= 200) return { units: 6, stop: null, msg: "" };
+    if (bg <= 250) return { units: 8, stop: null, msg: "" };
+    if (bg <= 300) return { units: 10, stop: null, msg: "" };
+    if (bg <= 350) return { units: 16, stop: null, msg: "" };
+    if (bg <= 400) return { units: 18, stop: null, msg: "" };
+    return { units: 20, stop: "HIGH", msg: "BG over 400! Take 20u correction and CALL MD immediately." };
+  }
 
-        <!-- Manual Quick Adjust for Custom Entry -->
-        <div id="manualCarbPad" class="hidden" style="margin-top: 12px;">
-          <label class="label-lg" for="manualCarbInput">Enter Total Carbs (grams)</label>
-          <input type="number" id="manualCarbInput" class="input-lg bg-input" inputmode="numeric" min="0" max="300" placeholder="0" />
-        </div>
+  let currentMeal = { name: "", items: [], total: 0 };
+  let lastCalc = { carbs: 0, bg: 0, carbUnits: 0, corrUnits: 0, totalUnits: 0 };
 
-        <!-- Optional Meal Photo Preview -->
-        <div style="margin-top: 14px;">
-          <input type="file" id="mealPhotoInput" accept="image/*" capture="environment" class="hidden" />
-          <button type="button" class="btn btn-neutral btn-sm" id="btnAttachPhoto" style="width:100%;">
-            📷 Attach Meal Photo (Optional Check)
-          </button>
-          <img id="mealPhotoPreview" class="photo-preview hidden" alt="Meal preview" />
-        </div>
-      </div>
+  function renderMeals() {
+    const list = document.getElementById("mealList");
+    list.innerHTML = "";
+    KNOWN_MEALS.forEach(m => {
+      const b = document.createElement("button");
+      b.className = "btn-meal";
+      b.innerHTML = `${m.name}<small>${m.total}g carbs</small>`;
+      b.onclick = () => selectMeal(m);
+      list.appendChild(b);
+    });
+  }
 
-      <!-- Dexcom BG Input -->
-      <div class="card">
-        <label class="label-lg" for="bgInput">Current Dexcom Blood Glucose (mg/dL)</label>
-        <input
-          type="number"
-          id="bgInput"
-          class="input-lg bg-input"
-          inputmode="numeric"
-          min="20"
-          max="700"
-          placeholder="e.g. 142"
-        />
+  function selectMeal(meal) {
+    currentMeal = meal;
+    document.getElementById("selectedMealTitle").textContent = meal.name;
+    document.getElementById("inputCarbs").value = meal.total || "";
+    const bd = document.getElementById("itemBreakdown");
+    bd.innerHTML = meal.items.map(i => `<div class="row"><span>${i.name}</span><strong>${i.carbs}g</strong></div>`).join("");
+    document.getElementById("stepMeal").classList.add("hidden");
+    document.getElementById("stepResult").classList.add("hidden");
+    document.getElementById("stepCalc").classList.remove("hidden");
+  }
 
-        <div style="margin-top: 12px;">
-          <span class="small-note" style="font-weight:700; display:block; margin-bottom:4px;">Dexcom Trend Arrow (Optional)</span>
-          <div class="trend-row">
-            <button type="button" class="trend-btn" data-trend="↓↓">↓↓</button>
-            <button type="button" class="trend-btn" data-trend="↓">↓</button>
-            <button type="button" class="trend-btn active" data-trend="→">→</button>
-            <button type="button" class="trend-btn" data-trend="↑">↑</button>
-            <button type="button" class="trend-btn" data-trend="↑↑">↑↑</button>
-          </div>
-        </div>
-      </div>
+  function openManualCarbs() {
+    selectMeal({ name: "Manual Entry", items: [], total: "" });
+  }
 
-      <button type="button" class="btn btn-primary" id="btnCalculateDose" style="min-height: 64px; font-size: 21px;">
-        Calculate Dose →
-      </button>
-    </section>
+  function goHome() {
+    document.getElementById("stepCalc").classList.add("hidden");
+    document.getElementById("stepResult").classList.add("hidden");
+    document.getElementById("stepMeal").classList.remove("hidden");
+    document.getElementById("logStatus").textContent = "";
+    checkCooldown();
+  }
 
-    <!-- ===============================================================
-         VIEW 3: RESULT & CONFIRM SCREEN (STEP 3)
-         =============================================================== -->
-    <section id="viewResult" class="hidden">
-      <button type="button" class="btn btn-neutral btn-sm" id="btnBackToMeal" style="margin-bottom: 12px;">
-        ← Edit Carbs / BG
-      </button>
+  async function runAiEstimate() {
+    const text = document.getElementById("aiMealText").value.trim();
+    const photoInput = document.getElementById("aiPhoto");
+    const status = document.getElementById("aiStatus");
+    const btn = document.getElementById("btnAiEstimate");
 
-      <!-- Special Safety Alert Banner (<70 or >400) -->
-      <div id="safetyAlertBanner" class="banner banner-red hidden">
-        <div id="safetyAlertTitle" class="banner-title"></div>
-        <div id="safetyAlertBody"></div>
-      </div>
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_YOUR")) {
+      status.textContent = "Error: APPS_SCRIPT_URL is not set in index.html yet.";
+      return;
+    }
+    if (!text && (!photoInput.files || !photoInput.files[0])) {
+      status.textContent = "Please type/speak a meal or take a photo first.";
+      return;
+    }
 
-      <!-- Giant Dial Pen Display -->
-      <div id="doseHero" class="dose-hero">
-        <div id="doseHeroLabel" class="dose-hero-label">Dial Pen To</div>
-        <div id="doseHeroNumber" class="dose-hero-number">0</div>
-        <div id="doseHeroUnit" class="dose-hero-unit">Units</div>
-      </div>
+    btn.disabled = true;
+    status.textContent = "Asking AI for carb breakdown...";
 
-      <!-- Transparent 3-Line Deterministic Breakdown -->
-      <div class="card">
-        <h3 class="section-heading">Dose Breakdown</h3>
-        <div class="math-line">
-          <span id="foodFormulaLabel">Food dose (5:1)</span>
-          <strong id="foodDoseDisplay">0 units</strong>
-        </div>
-        <div class="math-line">
-          <span id="corrFormulaLabel">Correction (Medium Scale)</span>
-          <strong id="corrDoseDisplay">0 units</strong>
-        </div>
-        <div class="math-line">
-          <span>Total Dose</span>
-          <span id="totalDoseDisplay">0 units</span>
-        </div>
-        <div id="resultSummaryMeta" class="small-note" style="margin-top:10px;"></div>
-      </div>
-
-      <!-- Action Buttons -->
-      <div class="stack">
-        <button type="button" class="btn btn-success" id="btnConfirmTaken" style="min-height:64px; font-size:20px;">
-          ✅ I Dialed &amp; Took It (Save Log)
-        </button>
-        <a class="btn btn-primary" id="btnTextEric" href="sms:8325232105">
-          💬 Text Eric (832-523-2105)
-        </a>
-        <a class="btn btn-amber" href="tel:8325232105">
-          📞 Pause &amp; Call Eric (832-523-2105)
-        </a>
-      </div>
-    </section>
-
-    <!-- ===============================================================
-         VIEW 4: LOG & SETTINGS
-         =============================================================== -->
-    <section id="viewLog" class="hidden">
-      <!-- Dose History -->
-      <div class="card">
-        <div class="section-heading">
-          <span>Recent Dose Log</span>
-          <button type="button" class="btn btn-neutral btn-sm" id="btnCopyLog">📋 Copy CSV</button>
-        </div>
-        <div id="logList"></div>
-      </div>
-
-      <!-- Settings -->
-      <div class="card">
-        <h3 class="section-heading">Settings (Caregiver)</h3>
-        <label class="label-lg" for="roundingSelect">Food Dose Rounding (5:1 Ratio)</label>
-        <select id="roundingSelect" class="input-lg">
-          <option value="round">Standard Rounding (nearest whole unit)</option>
-          <option value="floor">Round Down (conservative whole unit)</option>
-        </select>
-        <p class="small-note">Caregiver SMS &amp; Call number: <strong>832-523-2105</strong></p>
-      </div>
-
-      <!-- Add New Custom Meal -->
-      <div class="card">
-        <h3 class="section-heading">Add New Meal to Offline List</h3>
-        <div class="stack">
-          <div>
-            <label class="label-lg" for="newMealName">Meal Name</label>
-            <input type="text" id="newMealName" class="input-lg" placeholder="e.g. Grilled Cheese & Soup" />
-          </div>
-          <div>
-            <label class="label-lg" for="newMealCat">Category</label>
-            <select id="newMealCat" class="input-lg">
-              <option value="home">🏠 Home-Cooked</option>
-              <option value="fast">🍔 Fast Food / Restaurant</option>
-            </select>
-          </div>
-          <div>
-            <label class="label-lg" for="newMealCarbs">Total Carbs (grams)</label>
-            <input type="number" id="newMealCarbs" class="input-lg" inputmode="numeric" placeholder="e.g. 42" />
-          </div>
-          <div>
-            <label class="label-lg" for="newMealKeywords">Short Voice Words (optional)</label>
-            <input type="text" id="newMealKeywords" class="input-lg" placeholder="e.g. grilled cheese, soup, tomato" />
-          </div>
-          <button type="button" class="btn btn-primary" id="btnAddMeal">➕ Save Meal</button>
-        </div>
-      </div>
-
-      <!-- Medium Dose Sliding Scale Reference -->
-      <div class="card">
-        <h3 class="section-heading">Medium Dose Sliding Scale</h3>
-        <p class="small-note" style="margin-top:0; margin-bottom:10px;">
-          Target BG: <strong>80–120 mg/dL</strong> &bull; Default insulin: <strong>Novolog</strong>
-        </p>
-        <table class="scale-table">
-          <thead>
-            <tr>
-              <th>Blood Glucose (mg/dL)</th>
-              <th>Correction Units</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="danger-row"><td>&lt; 70</td><td>STOP — Hypoglycemia steps</td></tr>
-            <tr><td>70 – 120</td><td>0 units</td></tr>
-            <tr><td>121 – 150</td><td>4 units</td></tr>
-            <tr><td>151 – 200</td><td>6 units</td></tr>
-            <tr><td>201 – 250</td><td>8 units</td></tr>
-            <tr><td>251 – 300</td><td>10 units</td></tr>
-            <tr class="warn-row"><td>301 – 350</td><td>16 units *</td></tr>
-            <tr><td>351 – 400</td><td>18 units</td></tr>
-            <tr class="danger-row"><td>&gt; 400</td><td>20 units + CALL MD</td></tr>
-          </tbody>
-        </table>
-        <p class="small-note">
-          * Caregiver note: Double-check the <strong>301–350</strong> value (16 units vs. 12/14) against the original paper sliding scale sheet.
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <button type="button" class="nav-btn active" data-nav="viewHome">
-      <span class="nav-icon">🍽️</span>
-      <span>Meals</span>
-    </button>
-    <button type="button" class="nav-btn" data-nav="manual">
-      <span class="nav-icon">🔢</span>
-      <span>Carbs &amp; BG</span>
-    </button>
-    <button type="button" class="nav-btn" data-nav="viewLog">
-      <span class="nav-icon">📋</span>
-      <span>Log &amp; Scale</span>
-    </button>
-  </nav>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="toast"></div>
-
-  <script>
-
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8pmQBttgEG_jR02pSTUkrOnqVUI-gAz5inWbkTlFLXiW83FPnCn6v6vVhPWFxCn3s/exec";
-
-async function estimateCarbsWithAI(mealText, imageBase64 = null, mimeType = "image/jpeg") {
-  const res = await fetch(APPS_SCRIPT_URL, {
-    method: "POST",
-    redirect: "follow",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({
-      action: "estimate",
-      text: mealText,
-      imageBase64: imageBase64,
-      mimeType: mimeType
-    })
-  });
-  return await res.json();
-}
-
-async function logDoseToSheet(entry) {
-  await fetch(APPS_SCRIPT_URL, {
-    method: "POST",
-    redirect: "follow",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ action: "log", ...entry })
-  });
-}
-    (function () {
-      "use strict";
-
-      /* =====================================================================
-         CORE CONFIGURATION
-         ===================================================================== */
-      var CAREGIVER_PHONE = "8325232105";
-      var CAREGIVER_DISPLAY = "832-523-2105";
-      var COOLDOWN_HOURS = 3;
-      var STORAGE_KEYS = {
-        meals: "mih_meals_v1",
-        logs: "mih_logs_v1",
-        rounding: "mih_rounding_v1"
-      };
-
-      /* Pre-populated Offline Meal Catalog (10 Core Meals) */
-      var DEFAULT_MEALS = [
-        {
-          id: "breakfast-tacos",
-          name: "3 Homemade Breakfast Tacos",
-          category: "home",
-          emoji: "🌮",
-          keywords: ["taco", "tacos", "breakfast", "egg", "eggs", "potato", "chorizo", "corn", "tortilla", "homemade"],
-          defaultVariant: 1,
-          variants: [
-            {
-              label: "Light (50 g)",
-              items: [
-                { label: "3 corn tortillas", carbs: 36 },
-                { label: "Potato filling", carbs: 14 },
-                { label: "Egg, cheese & chorizo", carbs: 0 }
-              ]
-            },
-            {
-              label: "Usual (56 g)",
-              items: [
-                { label: "3 corn tortillas", carbs: 36 },
-                { label: "Potato filling", carbs: 17 },
-                { label: "Egg, cheese & chorizo", carbs: 3 }
-              ]
-            },
-            {
-              label: "Hearty (63 g)",
-              items: [
-                { label: "3 corn tortillas", carbs: 36 },
-                { label: "Potato filling", carbs: 21 },
-                { label: "Egg, cheese & chorizo", carbs: 6 }
-              ]
-            }
-          ]
-        },
-        {
-          id: "cfa-salad-fries",
-          name: "Chick-fil-A Spicy Southwest Salad + Small Waffle Fries",
-          category: "fast",
-          emoji: "🥗",
-          keywords: ["chick", "chick-fil-a", "cfa", "salad", "southwest", "spicy", "waffle", "fries"],
-          items: [
-            { label: "Spicy Southwest Salad (w/ dressing & toppings)", carbs: 27 },
-            { label: "Small Waffle Fries", carbs: 35 }
-          ]
-        },
-        {
-          id: "mcd-mcrib-fries",
-          name: "McDonald's McRib + Medium Fries",
-          category: "fast",
-          emoji: "🍔",
-          keywords: ["mcrib", "rib", "mcdonalds", "mcd", "fries", "medium"],
-          items: [
-            { label: "McRib Sandwich", carbs: 45 },
-            { label: "Medium Fries", carbs: 44 }
-          ]
-        },
-        {
-          id: "nuggets-fries",
-          name: "10 Chicken Nuggets + Half Basket Fries",
-          category: "fast",
-          emoji: "🍗",
-          keywords: ["nugget", "nuggets", "chicken", "fries", "basket"],
-          items: [
-            { label: "10 Chicken Nuggets", carbs: 30 },
-            { label: "Half Basket Fries", carbs: 38 }
-          ]
-        },
-        {
-          id: "pot-roast",
-          name: "Pot Roast, Baby Potatoes & Green Beans",
-          category: "home",
-          emoji: "🍲",
-          keywords: ["pot", "roast", "beef", "potato", "potatoes", "baby", "green", "beans", "homemade"],
-          items: [
-            { label: "Baby potatoes", carbs: 36 },
-            { label: "Green beans", carbs: 7 },
-            { label: "Pot roast & gravy", carbs: 4 }
-          ]
-        },
-        {
-          id: "bk-sausage-biscuit",
-          name: "Burger King Sausage Biscuit",
-          category: "fast",
-          emoji: "🥐",
-          keywords: ["bk", "burger king", "sausage", "biscuit"],
-          items: [
-            { label: "Sausage Biscuit", carbs: 28 }
-          ]
-        },
-        {
-          id: "dominos-pizza",
-          name: "Domino's Medium Spinach & Feta Pizza w/ Chicken",
-          category: "fast",
-          emoji: "🍕",
-          keywords: ["dominos", "domino", "pizza", "spinach", "feta", "chicken"],
-          defaultVariant: 0,
-          variants: [
-            {
-              label: "2 Slices (46 g)",
-              items: [
-                { label: "Slice 1 (Spinach & Feta w/ Chicken)", carbs: 23 },
-                { label: "Slice 2 (Spinach & Feta w/ Chicken)", carbs: 23 }
-              ]
-            },
-            {
-              label: "3 Slices (69 g)",
-              items: [
-                { label: "Slice 1 (Spinach & Feta w/ Chicken)", carbs: 23 },
-                { label: "Slice 2 (Spinach & Feta w/ Chicken)", carbs: 23 },
-                { label: "Slice 3 (Spinach & Feta w/ Chicken)", carbs: 23 }
-              ]
-            }
-          ]
-        },
-        {
-          id: "frozen-pizza",
-          name: "Frozen Pizza (2 Slices)",
-          category: "home",
-          emoji: "🍕",
-          keywords: ["frozen", "pizza", "pepperoni", "supreme", "homemade"],
-          defaultVariant: 0,
-          variants: [
-            {
-              label: "Pepperoni (40 g)",
-              items: [
-                { label: "Slice 1 (Pepperoni)", carbs: 20 },
-                { label: "Slice 2 (Pepperoni)", carbs: 20 }
-              ]
-            },
-            {
-              label: "Supreme (44 g)",
-              items: [
-                { label: "Slice 1 (Supreme)", carbs: 22 },
-                { label: "Slice 2 (Supreme)", carbs: 22 }
-              ]
-            }
-          ]
-        },
-        {
-          id: "whataburger-taquito",
-          name: "Whataburger Sausage, Egg & Cheese Taquito + Hash Browns",
-          category: "fast",
-          emoji: "🌯",
-          keywords: ["whataburger", "taquito", "sausage", "egg", "cheese", "hash", "brown", "browns"],
-          items: [
-            { label: "Sausage, Egg & Cheese Taquito", carbs: 33 },
-            { label: "Hash Browns", carbs: 16 }
-          ]
-        },
-        {
-          id: "mcd-sausage-biscuit-hb",
-          name: "McDonald's Sausage Biscuit + Hash Browns",
-          category: "fast",
-          emoji: "🥯",
-          keywords: ["mcdonalds", "mcd", "sausage", "biscuit", "hash", "brown", "browns"],
-          items: [
-            { label: "Sausage Biscuit", carbs: 39 },
-            { label: "Hash Browns", carbs: 16 }
-          ]
-        }
-      ];
-
-      /* =====================================================================
-         APP STATE
-         ===================================================================== */
-      var state = {
-        meals: loadMeals(),
-        logs: loadLogs(),
-        rounding: localStorage.getItem(STORAGE_KEYS.rounding) || "round",
-        category: "all",
-        searchQuery: "",
-        selectedMeal: null,
-        selectedVariantIdx: 0,
-        workingItems: [],
-        isManual: false,
-        manualCarbs: 0,
-        bgValue: "",
-        trend: "→",
-        lastResult: null,
-        photoDataUrl: ""
-      };
-
-      /* =====================================================================
-         STORAGE HELPERS
-         ===================================================================== */
-      function loadMeals() {
-        try {
-          var raw = localStorage.getItem(STORAGE_KEYS.meals);
-          if (raw) {
-            var parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-          }
-        } catch (e) {}
-        return JSON.parse(JSON.stringify(DEFAULT_MEALS));
+    try {
+      let imageBase64 = null;
+      let mimeType = "image/jpeg";
+      if (photoInput.files && photoInput.files[0]) {
+        const file = photoInput.files[0];
+        mimeType = file.type || "image/jpeg";
+        imageBase64 = await fileToBase64(file);
       }
 
-      function saveMeals() {
-        try {
-          localStorage.setItem(STORAGE_KEYS.meals, JSON.stringify(state.meals));
-        } catch (e) {}
-      }
-
-      function loadLogs() {
-        try {
-          var raw = localStorage.getItem(STORAGE_KEYS.logs);
-          if (raw) {
-            var parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) return parsed;
-          }
-        } catch (e) {}
-        return [];
-      }
-
-      function saveLogs() {
-        try {
-          localStorage.setItem(STORAGE_KEYS.logs, JSON.stringify(state.logs));
-        } catch (e) {}
-      }
-
-      /* =====================================================================
-         DETERMINISTIC INSULIN MATH (5:1 RATIO + MEDIUM DOSE SLIDING SCALE)
-         ===================================================================== */
-      function getSlidingScaleCorrection(bg) {
-        if (bg < 70) return { units: 0, status: "hypo", label: "Hypoglycemia (< 70)" };
-        if (bg <= 120) return { units: 0, status: "ok", label: "70–120 mg/dL" };
-        if (bg <= 150) return { units: 4, status: "ok", label: "121–150 mg/dL" };
-        if (bg <= 200) return { units: 6, status: "ok", label: "151–200 mg/dL" };
-        if (bg <= 250) return { units: 8, status: "ok", label: "201–250 mg/dL" };
-        if (bg <= 300) return { units: 10, status: "ok", label: "251–300 mg/dL" };
-        if (bg <= 350) return { units: 16, status: "ok", label: "301–350 mg/dL" };
-        if (bg <= 400) return { units: 18, status: "ok", label: "351–400 mg/dL" };
-        return { units: 20, status: "callmd", label: "> 400 mg/dL (CALL MD)" };
-      }
-
-      function calculateBolus(carbs, bg) {
-        var exactFood = carbs / 5;
-        var foodUnits = state.rounding === "floor" ? Math.floor(exactFood) : Math.round(exactFood);
-        var corr = getSlidingScaleCorrection(bg);
-
-        if (corr.status === "hypo") {
-          return {
-            carbs: carbs,
-            bg: bg,
-            exactFood: exactFood,
-            foodUnits: 0,
-            corrUnits: 0,
-            corrLabel: corr.label,
-            totalUnits: 0,
-            status: "hypo"
-          };
-        }
-
-        return {
-          carbs: carbs,
-          bg: bg,
-          exactFood: exactFood,
-          foodUnits: foodUnits,
-          corrUnits: corr.units,
-          corrLabel: corr.label,
-          totalUnits: foodUnits + corr.units,
-          status: corr.status
-        };
-      }
-
-      function getMealDefaultCarbs(meal) {
-        if (meal.variants && meal.variants.length > 0) {
-          var vIdx = meal.defaultVariant || 0;
-          return sumItems(meal.variants[vIdx].items);
-        }
-        return sumItems(meal.items || []);
-      }
-
-      function sumItems(items) {
-        return items.reduce(function (acc, item) {
-          return acc + (Number(item.carbs) || 0);
-        }, 0);
-      }
-
-      /* =====================================================================
-         FUZZY MATCHING FOR APHASIA / FRAGMENTED PHRASING
-         ===================================================================== */
-      function mealMatchesQuery(meal, query) {
-        if (!query) return true;
-        var clean = query.toLowerCase().replace(/[^a-z0-9\s]/g, " ").trim();
-        if (!clean) return true;
-        var tokens = clean.split(/\s+/).filter(Boolean);
-        var haystack = (
-          meal.name + " " +
-          (meal.keywords || []).join(" ")
-        ).toLowerCase();
-
-        return tokens.some(function (tok) {
-          if (tok.length < 2) return false;
-          return haystack.indexOf(tok) !== -1;
-        });
-      }
-
-      /* =====================================================================
-         NAVIGATION & UI HELPERS
-         ===================================================================== */
-      function showView(viewId) {
-        ["viewHome", "viewMeal", "viewResult", "viewLog"].forEach(function (id) {
-          document.getElementById(id).classList.toggle("hidden", id !== viewId);
-        });
-        document.querySelectorAll(".nav-btn").forEach(function (btn) {
-          var target = btn.getAttribute("data-nav");
-          var active = (target === viewId) || (target === "manual" && viewId === "viewMeal" && state.isManual);
-          btn.classList.toggle("active", active);
-        });
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      function showToast(msg) {
-        var el = document.getElementById("toast");
-        el.textContent = msg;
-        el.style.display = "block";
-        clearTimeout(el._timer);
-        el._timer = setTimeout(function () {
-          el.style.display = "none";
-        }, 2600);
-      }
-
-      function checkCooldown() {
-        var banner = document.getElementById("cooldownBanner");
-        var text = document.getElementById("cooldownText");
-        if (!state.logs.length) {
-          banner.classList.add("hidden");
-          return;
-        }
-        var last = state.logs[0];
-        var elapsedMs = Date.now() - last.timestamp;
-        var limitMs = COOLDOWN_HOURS * 60 * 60 * 1000;
-        if (elapsedMs >= 0 && elapsedMs < limitMs) {
-          var mins = Math.round(elapsedMs / 60000);
-          var hrs = Math.floor(mins / 60);
-          var remMins = mins % 60;
-          var ago = hrs > 0 ? (hrs + "h " + remMins + "m ago") : (mins + " min ago");
-          text.textContent = "Last logged: " + last.totalUnits + " units (" + ago + ") for " + last.mealName + ". Please check before dosing again.";
-          banner.classList.remove("hidden");
-        } else {
-          banner.classList.add("hidden");
-        }
-      }
-
-      /* =====================================================================
-         RENDERING: HOME MEAL GRID
-         ===================================================================== */
-      function renderMealGrid() {
-        var grid = document.getElementById("mealGrid");
-        grid.innerHTML = "";
-        var filtered = state.meals.filter(function (m) {
-          var catOk = state.category === "all" || m.category === state.category;
-          return catOk && mealMatchesQuery(m, state.searchQuery);
-        });
-
-        if (filtered.length === 0) {
-          grid.innerHTML = '<div class="card" style="text-align:center;"><strong>No matching meal found.</strong><br/><span class="small-note">Try a shorter word like "tacos" or "pizza", or tap "Just Enter Carbs".</span></div>';
-          return;
-        }
-
-        filtered.forEach(function (meal) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "meal-tile";
-          var tagClass = meal.category === "home" ? "tag-home" : "tag-fast";
-          var tagText = meal.category === "home" ? "Home-Cooked" : "Fast Food";
-          var totalC = getMealDefaultCarbs(meal);
-          btn.innerHTML =
-            '<div class="meal-emoji">' + (meal.emoji || "🍽️") + '</div>' +
-            '<div class="meal-info">' +
-              '<div class="meal-name">' + escapeHtml(meal.name) + '</div>' +
-              '<span class="meal-tag ' + tagClass + '">' + tagText + '</span>' +
-            '</div>' +
-            '<div class="meal-carbs-badge">' + totalC + ' g</div>';
-          btn.addEventListener("click", function () {
-            openMealCard(meal);
-          });
-          grid.appendChild(btn);
-        });
-      }
-
-      /* =====================================================================
-         RENDERING: MEAL & BG CARD (STEP 2)
-         ===================================================================== */
-      function openMealCard(meal) {
-        state.isManual = false;
-        state.selectedMeal = meal;
-        state.selectedVariantIdx = meal.defaultVariant || 0;
-        state.photoDataUrl = "";
-        document.getElementById("mealPhotoPreview").classList.add("hidden");
-        document.getElementById("mealPhotoPreview").src = "";
-
-        if (meal.variants && meal.variants.length > 0) {
-          state.workingItems = JSON.parse(JSON.stringify(meal.variants[state.selectedVariantIdx].items));
-        } else {
-          state.workingItems = JSON.parse(JSON.stringify(meal.items || []));
-        }
-
-        document.getElementById("selectedMealName").textContent = meal.name;
-        var tagEl = document.getElementById("selectedMealTag");
-        tagEl.textContent = meal.category === "home" ? "Home-Cooked" : "Fast Food";
-        tagEl.className = "meal-tag " + (meal.category === "home" ? "tag-home" : "tag-fast");
-        tagEl.classList.remove("hidden");
-        document.getElementById("manualCarbPad").classList.add("hidden");
-
-        renderVariants();
-        renderItems();
-        showView("viewMeal");
-      }
-
-      function openManualCard() {
-        state.isManual = true;
-        state.selectedMeal = { id: "manual", name: "Custom Meal", category: "home" };
-        state.workingItems = [];
-        state.photoDataUrl = "";
-        document.getElementById("mealPhotoPreview").classList.add("hidden");
-        document.getElementById("selectedMealName").textContent = "Just Enter Carbs & BG";
-        document.getElementById("selectedMealTag").classList.add("hidden");
-        document.getElementById("variantContainer").classList.add("hidden");
-        document.getElementById("itemsContainer").innerHTML = "";
-        document.getElementById("manualCarbPad").classList.remove("hidden");
-        var input = document.getElementById("manualCarbInput");
-        input.value = state.manualCarbs > 0 ? state.manualCarbs : "";
-        updateTotalCarbsDisplay();
-        showView("viewMeal");
-      }
-
-      function renderVariants() {
-        var box = document.getElementById("variantContainer");
-        box.innerHTML = "";
-        if (!state.selectedMeal || !state.selectedMeal.variants) {
-          box.classList.add("hidden");
-          return;
-        }
-        box.classList.remove("hidden");
-        state.selectedMeal.variants.forEach(function (v, idx) {
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "variant-btn" + (idx === state.selectedVariantIdx ? " active" : "");
-          b.textContent = v.label;
-          b.addEventListener("click", function () {
-            state.selectedVariantIdx = idx;
-            state.workingItems = JSON.parse(JSON.stringify(v.items));
-            renderVariants();
-            renderItems();
-          });
-          box.appendChild(b);
-        });
-      }
-
-      function renderItems() {
-        var container = document.getElementById("itemsContainer");
-        container.innerHTML = "";
-        state.workingItems.forEach(function (item, idx) {
-          var row = document.createElement("div");
-          row.className = "item-row";
-          row.innerHTML =
-            '<div class="item-label">' + escapeHtml(item.label) + '</div>' +
-            '<div class="item-controls">' +
-              '<button type="button" class="step-btn" data-act="sub5" data-idx="' + idx + '">-5</button>' +
-              '<button type="button" class="step-btn" data-act="sub1" data-idx="' + idx + '">−</button>' +
-              '<div class="item-grams">' + item.carbs + 'g</div>' +
-              '<button type="button" class="step-btn" data-act="add1" data-idx="' + idx + '">+</button>' +
-              '<button type="button" class="step-btn" data-act="add5" data-idx="' + idx + '">+5</button>' +
-            '</div>';
-          container.appendChild(row);
-        });
-
-        container.querySelectorAll(".step-btn").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var idx = Number(btn.getAttribute("data-idx"));
-            var act = btn.getAttribute("data-act");
-            var delta = act === "sub5" ? -5 : act === "sub1" ? -1 : act === "add1" ? 1 : 5;
-            state.workingItems[idx].carbs = Math.max(0, state.workingItems[idx].carbs + delta);
-            renderItems();
-          });
-        });
-
-        updateTotalCarbsDisplay();
-      }
-
-      function getCurrentTotalCarbs() {
-        if (state.isManual) {
-          return Math.max(0, Math.round(Number(document.getElementById("manualCarbInput").value) || 0));
-        }
-        return sumItems(state.workingItems);
-      }
-
-      function updateTotalCarbsDisplay() {
-        document.getElementById("totalCarbsDisplay").textContent = getCurrentTotalCarbs() + " g";
-      }
-
-      /* =====================================================================
-         RENDERING: RESULT & CONFIRM SCREEN (STEP 3)
-         ===================================================================== */
-      function handleCalculate() {
-        var bgVal = Number(document.getElementById("bgInput").value);
-        if (!bgVal || bgVal < 20 || bgVal > 700) {
-          showToast("Please enter your Dexcom BG number");
-          document.getElementById("bgInput").focus();
-          return;
-        }
-        var carbs = getCurrentTotalCarbs();
-        var res = calculateBolus(carbs, bgVal);
-        state.lastResult = res;
-
-        var alertBanner = document.getElementById("safetyAlertBanner");
-        var alertTitle = document.getElementById("safetyAlertTitle");
-        var alertBody = document.getElementById("safetyAlertBody");
-        var hero = document.getElementById("doseHero");
-        var heroLabel = document.getElementById("doseHeroLabel");
-        var heroNum = document.getElementById("doseHeroNumber");
-        var heroUnit = document.getElementById("doseHeroUnit");
-
-        if (res.status === "hypo") {
-          hero.classList.add("stop");
-          heroLabel.textContent = "DO NOT DOSE INSULIN";
-          heroNum.textContent = "STOP";
-          heroUnit.textContent = "Low Blood Sugar (< 70)";
-          alertTitle.textContent = "🛑 HYPOGLYCEMIA ALERT (BG " + bgVal + ")";
-          alertBody.textContent = "Eat 15g fast carbs (juice or glucose tabs), wait 15 minutes, recheck your Dexcom, and call Eric at " + CAREGIVER_DISPLAY + ".";
-          alertBanner.classList.remove("hidden");
-        } else if (res.status === "callmd") {
-          hero.classList.add("stop");
-          heroLabel.textContent = "Dial Pen To";
-          heroNum.textContent = res.totalUnits;
-          heroUnit.textContent = "Units + CALL MD";
-          alertTitle.textContent = "🚨 VERY HIGH BG (> 400): CALL MD";
-          alertBody.textContent = "Medium scale gives 20 units correction and says CALL MD. Contact her doctor and call Eric (" + CAREGIVER_DISPLAY + ") right away.";
-          alertBanner.classList.remove("hidden");
-        } else {
-          hero.classList.remove("stop");
-          heroLabel.textContent = "Dial Pen To";
-          heroNum.textContent = res.totalUnits;
-          heroUnit.textContent = res.totalUnits === 1 ? "Unit" : "Units";
-          alertBanner.classList.add("hidden");
-        }
-
-        var exactStr = res.exactFood.toFixed(1).replace(/\.0$/, "");
-        document.getElementById("foodFormulaLabel").textContent =
-          "Food dose (" + res.carbs + " g ÷ 5 = " + exactStr + ")";
-        document.getElementById("foodDoseDisplay").textContent = res.foodUnits + " units";
-        document.getElementById("corrFormulaLabel").textContent =
-          "Correction (BG " + res.bg + ", Medium Scale)";
-        document.getElementById("corrDoseDisplay").textContent = res.corrUnits + " units";
-        document.getElementById("totalDoseDisplay").textContent = res.totalUnits + " units";
-
-        var mealName = state.selectedMeal ? state.selectedMeal.name : "Custom Meal";
-        var nowStr = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-        document.getElementById("resultSummaryMeta").textContent =
-          "Meal: " + mealName + " • Dexcom: " + res.bg + " " + state.trend + " • " + nowStr;
-
-        var smsBody =
-          "Mom Insulin Check (" + nowStr + ")\n" +
-          "Meal: " + mealName + " (" + res.carbs + "g carbs)\n" +
-          "Dexcom BG: " + res.bg + " " + state.trend + "\n" +
-          "Food: " + res.foodUnits + "u | Corr: " + res.corrUnits + "u\n" +
-          (res.status === "hypo" ? "STATUS: STOP LOW BG (<70)" : "Total: " + res.totalUnits + " units (Novolog)");
-        document.getElementById("btnTextEric").href =
-          "sms:" + CAREGIVER_PHONE + "?&body=" + encodeURIComponent(smsBody);
-
-        showView("viewResult");
-      }
-
-      /* =====================================================================
-         LOGGING & SETTINGS
-         ===================================================================== */
-      function logCurrentDose() {
-        if (!state.lastResult) return;
-        var res = state.lastResult;
-        var entry = {
-          id: Date.now(),
-          timestamp: Date.now(),
-          mealName: state.selectedMeal ? state.selectedMeal.name : "Custom Meal",
-          carbs: res.carbs,
-          bg: res.bg,
-          trend: state.trend,
-          foodUnits: res.foodUnits,
-          corrUnits: res.corrUnits,
-          totalUnits: res.totalUnits,
-          status: res.status
-        };
-        state.logs.unshift(entry);
-        if (state.logs.length > 60) state.logs = state.logs.slice(0, 60);
-        saveLogs();
-        checkCooldown();
-        showToast("Saved! " + res.totalUnits + " units logged.");
-      }
-
-      function renderLogs() {
-        var box = document.getElementById("logList");
-        if (!state.logs.length) {
-          box.innerHTML = '<div class="small-note">No doses logged yet.</div>';
-          return;
-        }
-        box.innerHTML = state.logs.map(function (l) {
-          var d = new Date(l.timestamp);
-          var when = d.toLocaleDateString([], { month: "short", day: "numeric" }) + " " +
-                     d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-          return (
-            '<div class="log-item">' +
-              '<div class="log-top">' +
-                '<span>' + escapeHtml(l.mealName) + '</span>' +
-                '<span style="color:var(--teal-dark);">' + l.totalUnits + ' u</span>' +
-              '</div>' +
-              '<div class="log-meta">' +
-                when + " • " + l.carbs + "g carbs • BG " + l.bg + " " + (l.trend || "") +
-                " (Food " + l.foodUnits + "u + Corr " + l.corrUnits + "u)" +
-              '</div>' +
-            '</div>'
-          );
-        }).join("");
-      }
-
-      function copyLogCsv() {
-        if (!state.logs.length) {
-          showToast("No logs to copy yet");
-          return;
-        }
-        var lines = ["Timestamp,Meal,Carbs(g),BG,Trend,FoodUnits,CorrUnits,TotalUnits"];
-        state.logs.forEach(function (l) {
-          var dt = new Date(l.timestamp).toISOString();
-          lines.push(
-            [dt, '"' + l.mealName.replace(/"/g, '""') + '"', l.carbs, l.bg, l.trend || "", l.foodUnits, l.corrUnits, l.totalUnits].join(",")
-          );
-        });
-        var text = lines.join("\n");
-        var ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand("copy");
-          showToast("Log copied to clipboard!");
-        } catch (e) {
-          showToast("Could not copy log");
-        }
-        document.body.removeChild(ta);
-      }
-
-      /* =====================================================================
-         VOICE INPUT (WEB SPEECH API - PUSH TO TALK)
-         ===================================================================== */
-      function startVoiceSearch() {
-        var status = document.getElementById("micStatus");
-        var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SpeechRecognition) {
-          status.textContent = "Voice not supported in this browser — type a short word above.";
-          document.getElementById("mealSearchInput").focus();
-          return;
-        }
-        try {
-          var rec = new SpeechRecognition();
-          rec.lang = "en-US";
-          rec.interimResults = false;
-          rec.maxAlternatives = 1;
-          status.textContent = "Listening... say a meal word like \"tacos\" or \"pizza\".";
-          rec.onresult = function (evt) {
-            var transcript = evt.results[0][0].transcript || "";
-            document.getElementById("mealSearchInput").value = transcript;
-            state.searchQuery = transcript;
-            status.textContent = "Heard: \"" + transcript + "\"";
-            renderMealGrid();
-          };
-          rec.onerror = function () {
-            status.textContent = "Could not hear clearly — try tapping a meal below or typing.";
-          };
-          rec.start();
-        } catch (e) {
-          status.textContent = "Voice unavailable offline — tap a meal below.";
-        }
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      /* =====================================================================
-         EVENT BINDINGS
-         ===================================================================== */
-      document.getElementById("mealSearchInput").addEventListener("input", function (e) {
-        state.searchQuery = e.target.value;
-        renderMealGrid();
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "estimate", text, imageBase64, mimeType })
       });
 
-      document.getElementById("btnMic").addEventListener("click", startVoiceSearch);
-      document.getElementById("btnFocusVoice").addEventListener("click", function () {
-        document.getElementById("mealSearchInput").focus();
-        startVoiceSearch();
+      const data = await res.json();
+      if (data.error) throw new Error(data.error);
+
+      status.textContent = "";
+      selectMeal({
+        name: data.mealName || text || "Photo Meal",
+        total: Math.round(data.totalCarbs || 0),
+        items: Array.isArray(data.items) ? data.items : [{ name: "Estimated meal", carbs: Math.round(data.totalCarbs || 0) }]
       });
+    } catch (err) {
+      status.textContent = "AI estimate failed: " + err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  }
 
-      document.getElementById("btnManualCarbs").addEventListener("click", openManualCard);
-      document.getElementById("btnBackToHome").addEventListener("click", function () { showView("viewHome"); });
-      document.getElementById("btnBackToMeal").addEventListener("click", function () { showView("viewMeal"); });
-      document.getElementById("manualCarbInput").addEventListener("input", updateTotalCarbsDisplay);
-      document.getElementById("btnCalculateDose").addEventListener("click", handleCalculate);
-      document.getElementById("btnConfirmTaken").addEventListener("click", logCurrentDose);
-      document.getElementById("btnCopyLog").addEventListener("click", copyLogCsv);
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(",")[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
 
-      document.querySelectorAll(".tab-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
-          btn.classList.add("active");
-          state.category = btn.getAttribute("data-cat");
-          renderMealGrid();
-        });
+  function calculateDose() {
+    const carbs = Number(document.getElementById("inputCarbs").value);
+    const bg = Number(document.getElementById("inputBg").value);
+    if (isNaN(carbs) || carbs < 0 || !bg) {
+      alert("Please enter both carbs and current BG.");
+      return;
+    }
+
+    const corr = getCorrectionUnits(bg);
+    const carbUnits = Math.round(carbs / 5);
+    const totalUnits = corr.stop === "LOW" ? 0 : carbUnits + corr.units;
+
+    lastCalc = { carbs, bg, carbUnits, corrUnits: corr.units, totalUnits };
+
+    const alertBox = document.getElementById("safetyAlert");
+    alertBox.innerHTML = corr.msg ? `<div class="alert alert-danger">${corr.msg}</div>` : "";
+    document.getElementById("doseDisplay").textContent = corr.stop === "LOW" ? "STOP (0u)" : `${totalUnits} units`;
+    document.getElementById("doseDetails").innerHTML = `
+      <div class="row"><span>Meal (${carbs}g ÷ 5)</span><strong>${corr.stop === "LOW" ? 0 : carbUnits} u</strong></div>
+      <div class="row"><span>BG Correction (${bg} mg/dL)</span><strong>${corr.units} u</strong></div>
+      <div class="row"><span>Meal</span><strong>${currentMeal.name}</strong></div>
+    `;
+
+    document.getElementById("btnConfirmDose").classList.toggle("hidden", corr.stop === "LOW");
+    document.getElementById("stepCalc").classList.add("hidden");
+    document.getElementById("stepResult").classList.remove("hidden");
+  }
+
+  async function confirmDose() {
+    localStorage.setItem("lastDoseTime", Date.now().toString());
+    document.getElementById("logStatus").textContent = "Logged on phone. Sending to Eric...";
+    await sendLog("Dose Taken");
+  }
+
+  async function pauseAndHelp() {
+    document.getElementById("logStatus").textContent = `Alerting Eric (${ERIC_PHONE})...`;
+    await sendLog("NEEDS HELP / PAUSED");
+  }
+
+  async function sendLog(statusText) {
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_YOUR")) return;
+    try {
+      await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "log",
+          meal: currentMeal.name,
+          carbs: lastCalc.carbs,
+          bg: lastCalc.bg,
+          units: lastCalc.totalUnits,
+          status: statusText
+        })
       });
+      document.getElementById("logStatus").textContent = "Saved to log & alerted Eric.";
+    } catch (e) {
+      document.getElementById("logStatus").textContent = "Saved on phone (offline—couldn't reach Sheet).";
+    }
+  }
 
-      document.querySelectorAll(".trend-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll(".trend-btn").forEach(function (b) { b.classList.remove("active"); });
-          btn.classList.add("active");
-          state.trend = btn.getAttribute("data-trend");
-        });
-      });
+  function checkCooldown() {
+    const last = Number(localStorage.getItem("lastDoseTime") || 0);
+    const banner = document.getElementById("cooldownBanner");
+    if (!last) return;
+    const minsAgo = Math.floor((Date.now() - last) / 60000);
+    if (minsAgo < 180) {
+      banner.textContent = `Warning: A dose was logged ${minsAgo} min ago. Double-check before taking more insulin.`;
+      banner.classList.remove("hidden");
+    } else {
+      banner.classList.add("hidden");
+    }
+  }
 
-      document.getElementById("btnAttachPhoto").addEventListener("click", function () {
-        document.getElementById("mealPhotoInput").click();
-      });
-
-      document.getElementById("mealPhotoInput").addEventListener("change", function (e) {
-        var file = e.target.files && e.target.files[0];
-        if (!file) return;
-        var reader = new FileReader();
-        reader.onload = function (ev) {
-          state.photoDataUrl = ev.target.result;
-          var img = document.getElementById("mealPhotoPreview");
-          img.src = state.photoDataUrl;
-          img.classList.remove("hidden");
-        };
-        reader.readAsDataURL(file);
-      });
-
-      document.getElementById("roundingSelect").value = state.rounding;
-      document.getElementById("roundingSelect").addEventListener("change", function (e) {
-        state.rounding = e.target.value;
-        localStorage.setItem(STORAGE_KEYS.rounding, state.rounding);
-        showToast("Rounding preference saved");
-      });
-
-      document.getElementById("btnAddMeal").addEventListener("click", function () {
-        var name = document.getElementById("newMealName").value.trim();
-        var cat = document.getElementById("newMealCat").value;
-        var carbs = Math.max(0, Math.round(Number(document.getElementById("newMealCarbs").value) || 0));
-        var kw = document.getElementById("newMealKeywords").value
-          .split(",")
-          .map(function (s) { return s.trim().toLowerCase(); })
-          .filter(Boolean);
-
-        if (!name || carbs <= 0) {
-          showToast("Enter a meal name and carb grams");
-          return;
-        }
-        state.meals.unshift({
-          id: "custom-" + Date.now(),
-          name: name,
-          category: cat,
-          emoji: cat === "home" ? "🏠" : "🍔",
-          keywords: kw.length ? kw : name.toLowerCase().split(/\s+/),
-          items: [{ label: name, carbs: carbs }]
-        });
-        saveMeals();
-        document.getElementById("newMealName").value = "";
-        document.getElementById("newMealCarbs").value = "";
-        document.getElementById("newMealKeywords").value = "";
-        renderMealGrid();
-        showToast("Added \"" + name + "\"!");
-      });
-
-      document.querySelectorAll(".nav-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var target = btn.getAttribute("data-nav");
-          if (target === "manual") {
-            openManualCard();
-          } else {
-            if (target === "viewLog") renderLogs();
-            showView(target);
-          }
-        });
-      });
-
-      /* Initial Render */
-      renderMealGrid();
-      checkCooldown();
-      renderLogs();
-    })();
-  </script>
+  renderMeals();
+  checkCooldown();
+</script>
 </body>
 </html>
