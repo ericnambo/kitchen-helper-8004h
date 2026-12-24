@@ -976,6 +976,32 @@
   <div id="toast" class="toast"></div>
 
   <script>
+
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8pmQBttgEG_jR02pSTUkrOnqVUI-gAz5inWbkTlFLXiW83FPnCn6v6vVhPWFxCn3s/exec";
+
+async function estimateCarbsWithAI(mealText, imageBase64 = null, mimeType = "image/jpeg") {
+  const res = await fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    redirect: "follow",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      action: "estimate",
+      text: mealText,
+      imageBase64: imageBase64,
+      mimeType: mimeType
+    })
+  });
+  return await res.json();
+}
+
+async function logDoseToSheet(entry) {
+  await fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    redirect: "follow",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action: "log", ...entry })
+  });
+}
     (function () {
       "use strict";
 
